@@ -39,9 +39,9 @@ Train Denver Connect is a Django web application for coordinating fitness progra
 
 ### Quality and technology requirements
 
-- Responsive, accessible UI using HTML5, CSS3, JavaScript, and either Bootstrap or Tailwind (select during UI design).
+- Responsive, accessible UI using HTML5, CSS3, JavaScript, and Bootstrap as the proposed design choice.
 - Python 3.x and Django; SQLite is the specified development/testing database. Confirm production database and hosting before release.
-- Django REST Framework is listed in the technology brief. API consumers, authentication, permissions, versioning, and endpoint contracts are unspecified. Confirm whether APIs are required for the first release before designing endpoints.
+- Django REST Framework is listed in the technology brief. Plan candidate resources for a limited first release integration, subject to confirmation of consumers and scope. Authentication, permissions, versioning, and endpoint contracts require design. See [planning decisions](planning_decisions.md).
 - Protect personal fitness data through authentication, authorization, and data minimization. Agree which progress measures are collected and who can see them.
 - Keep the application modular and document setup and operational steps.
 
@@ -84,7 +84,7 @@ At each milestone, demonstrate agreed workflows, review acceptance criteria with
 5. Are payments or membership billing in scope?
 6. Is a mobile app or third-party integration expected?
 7. Are APIs required for the first release? If so, who consumes them and how will they authenticate?
-8. Which CSS framework, design reference, or brand guide should be used?
+8. Does the proposed Bootstrap choice fit the design reference or brand guide?
 9. What are the target hosting environment, production database, and delivery date?
 
 ### Week 1 completion
@@ -93,7 +93,8 @@ At each milestone, demonstrate agreed workflows, review acceptance criteria with
 - [x] Internal planning kickoff and review against supplied brief recorded.
 - [ ] Client/stakeholder kickoff held; attendees, decisions, owners, and open questions recorded.
 - [x] Draft sitemap and role module inventory prepared.
-- [ ] API scope and client questions resolved before API design.
+- [x] Proposed booking, workout, progress, API, and UI decisions documented in [planning_decisions.md](planning_decisions.md).
+- [ ] Client confirms API scope, proposed rules, and target dates before design.
 
 ## Sitemap
 
@@ -130,7 +131,7 @@ Authenticated (role-specific landing page)
 Django administration: /admin/ (staff/superuser access)
 ```
 
-The sitemap describes planned destinations, not implemented routes. Exact URLs are a later design decision.
+The sitemap describes planned destinations. The public homepage and Django administration are available now. The remaining routes are design decisions.
 
 ## Module inventory
 
@@ -152,7 +153,7 @@ The sitemap describes planned destinations, not implemented routes. Exact URLs a
 
 ## Existing project structure and next steps
 
-The repository contains Django apps `accounts`, `members`, `coaches`, `programs`, `bookings`, `attendance`, `progress`, and `dashboard`, plus the `config` project package. Treat this as an initial structure; verify app responsibilities and registration during design/setup. The current root URL configuration exposes Django admin only. Before Week 2/3, review the client questions, select a CSS framework, agree role permissions and booking/progress rules, and confirm API scope.
+The repository contains registered Django apps `core`, `accounts`, `members`, `coaches`, `programs`, `bookings`, `training_sessions`, `workouts`, `attendance`, `progress`, and `dashboard`, plus the `config` project package. The homepage and Django admin are configured. The remaining module URLs are scaffolding. Before Week 2/3, review the proposed Bootstrap choice, role permissions, booking and progress rules, and API scope with the client. App responsibilities are in [module_list.md](module_list.md).
 
 ## Run the current project
 
@@ -164,4 +165,4 @@ python manage.py migrate
 python manage.py runserver
 ```
 
-Open http://127.0.0.1:8000/. The file to run is `manage.py`; project settings are in `config/settings.py`. The root URL currently has no application page, while `/admin/` is the configured route. Create an admin account with `python manage.py createsuperuser`. A dependency requirements file is not currently present. The development server and development secret key are not suitable for production.
+Open http://127.0.0.1:8000/ for the homepage or http://127.0.0.1:8000/admin/ for administration. The file to run is `manage.py`; project settings are in `config/settings.py`. Install dependencies from `requirements.txt` and create an admin account with `python manage.py createsuperuser` if needed. The development server and development secret key are not suitable for production.

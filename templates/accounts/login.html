@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block title %}Login | Train Denver Connect{% endblock %}
+{% block content %}
+<div class="site-container auth-container">
+    <section class="auth-card" aria-labelledby="login-title">
+        <div class="eyebrow section-eyebrow"><span class="eyebrow-line"></span> Account access</div>
+        <h1 id="login-title">Login</h1>
+        <p>Sign in to your Train Denver Connect account.</p>
+        <form method="post" class="auth-form">
+            {% csrf_token %}
+            {% if form.non_field_errors %}
+                <div class="form-errors" role="alert">{{ form.non_field_errors }}</div>
+            {% endif %}
+            <div class="form-field">
+                {{ form.username.label_tag }}
+                {{ form.username }}
+                {{ form.username.errors }}
+            </div>
+            <div class="form-field">
+                {{ form.password.label_tag }}
+                {{ form.password }}
+                {{ form.password.errors }}
+            </div>
+            {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+            <button class="hero-button" type="submit">Login</button>
+        </form>
+        <a class="back-link" href="{% url 'core:home' %}">Back to home</a>
+    </section>
+</div>
+{% endblock %}

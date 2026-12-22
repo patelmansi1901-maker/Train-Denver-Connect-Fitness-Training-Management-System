@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Home | Train Denver Connect{% endblock %}
+{% block content %}
+<div class="site-container">
+    <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+            <div class="eyebrow hero-eyebrow"><span class="eyebrow-line"></span> Fitness management platform</div>
+            <h1 id="hero-title">Train with purpose.<br><span>Progress together.</span></h1>
+            <p>Explore training programs, plan sessions and keep workouts and attendance connected in one fitness platform.</p>
+            <a class="hero-button" href="#platform">Explore the platform <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+            <img src="{% static 'images/training-track.svg' %}" alt="">
+        </div>
+    </section>
+
+    <section id="platform" class="platform-section" aria-labelledby="platform-title">
+        <div class="section-heading">
+            <div>
+                <div class="eyebrow section-eyebrow"><span class="eyebrow-line"></span> Platform overview</div>
+                <h2 id="platform-title">A connected training experience</h2>
+            </div>
+            <p>Planned tools for the everyday work of training.</p>
+        </div>
+        <div class="feature-grid">
+            <article class="feature-card">
+                <div class="feature-icon icon-green" aria-hidden="true">
+                    <svg viewBox="0 0 32 32" fill="none"><path d="M5 10 16 5l11 5-11 5L5 10Zm0 6 11 5 11-5M5 22l11 5 11-5"/></svg>
+                </div>
+                <span class="card-index">01 / PROGRAMS</span>
+                <h3>Training programs</h3>
+                <p>Discover fitness programs and compare their focus before choosing a training path.</p>
+            </article>
+            <article class="feature-card">
+                <div class="feature-icon icon-orange" aria-hidden="true">
+                    <svg viewBox="0 0 32 32" fill="none"><rect x="5" y="8" width="22" height="19" rx="3"/><path d="M10 5v6m12-6v6M5 14h22m-15 6 3 3 6-6"/></svg>
+                </div>
+                <span class="card-index">02 / SESSIONS</span>
+                <h3>Session planning</h3>
+                <p>Coordinate coach schedules and reserve places in available training sessions.</p>
+            </article>
+            <article class="feature-card">
+                <div class="feature-icon icon-blue" aria-hidden="true">
+                    <svg viewBox="0 0 32 32" fill="none"><path d="M5 26h22M8 22l6-7 5 4 8-12m-7 0h7v7"/></svg>
+                </div>
+                <span class="card-index">03 / PROGRESS</span>
+                <h3>Workouts and progress</h3>
+                <p>Follow assigned workouts and review attendance and progress records over time.</p>
+            </article>
+        </div>
+    </section>
+
+    <section id="roles" class="roles-section" aria-labelledby="roles-title">
+        <div class="eyebrow section-eyebrow"><span class="eyebrow-line"></span> Who it serves</div>
+        <h2 id="roles-title">Three roles, one platform</h2>
+        <div class="role-grid">
+            <div><h3>Members</h3><p>Explore programs, reserve sessions and review workouts and attendance.</p></div>
+            <div><h3>Coaches</h3><p>Manage assigned sessions, workout plans and member progress.</p></div>
+            <div><h3>Administrators</h3><p>Maintain members, coaches, programs and training schedules.</p></div>
+        </div>
+    </section>
+</div>
+{% endblock %}
