@@ -36,7 +36,7 @@ Open http://127.0.0.1:8000/ for the homepage or http://127.0.0.1:8000/login/ for
 
 ## Project structure
 
-- `config/` contains settings and the main URL configuration.
+- `TrainDenverConnect/` contains settings and the main URL configuration.
 - `core/` serves the homepage.
 - `accounts/`, `members/`, `coaches/`, `programs/`, `bookings/`, `training_sessions/`, `workouts/`, `attendance/`, `progress/`, and `dashboard/` are registered modules.
 - `templates/` contains the shared layout and homepage.
